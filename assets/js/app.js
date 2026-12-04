@@ -6,6 +6,13 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+function badge(kcal) {
+  if (kcal === null) return '';
+  if (kcal < 300) return '<span class="badge light">Light</span>';
+  if (kcal <= 500) return '<span class="badge medium">Medium</span>';
+  return '<span class="badge heavy">Hearty</span>';
+}
+
 document.getElementById('searchBtn').addEventListener('click', async () => {
   const params = new URLSearchParams({
     ingredients: document.getElementById('ingredients').value,
@@ -14,7 +21,7 @@ document.getElementById('searchBtn').addEventListener('click', async () => {
     maxReadyTime: document.getElementById('time').value
   });
 
-  results.textContent = 'Searching...';
+  results.innerHTML = '<div class="spinner"></div>';
 
   try {
     const res = await fetch('api/search.php?' + params);
@@ -35,9 +42,12 @@ document.getElementById('searchBtn').addEventListener('click', async () => {
         : null;
       return `
         <a class="card" href="recipe.php?id=${r.id}">
-          <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}">
+          <div class="imgwrap">
+            <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}">
+            ${badge(cal ? cal.amount : null)}
+          </div>
           <h3>${escapeHtml(r.title)}</h3>
-          <p>${cal ? Math.round(cal.amount) + ' kcal' : ''}</p>
+          <p>${cal ? Math.round(cal.amount) + ' kcal per serving' : ''}</p>
         </a>`;
     }).join('');
   } catch (e) {

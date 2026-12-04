@@ -13,6 +13,7 @@
     <nav>
       <?php if (isset($_SESSION['user_id'])): ?>
         Hi, <?= htmlspecialchars($_SESSION['user_name']) ?> |
+        <a href="favourites.php">Favourites</a> |
         <a href="history.php">Viewed</a> |
         <a href="logout.php">Logout</a>
       <?php else: ?>
@@ -20,6 +21,11 @@
       <?php endif; ?>
     </nav>
   </header>
+
+  <section class="hero">
+    <h2>What's in your kitchen today?</h2>
+    <p>Type the ingredients you have and find recipes with calories, videos and nutrition charts.</p>
+  </section>
 
   <section class="search">
     <input id="ingredients" placeholder="Ingredients, e.g. tomato, onion, paneer">
