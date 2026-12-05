@@ -10,7 +10,7 @@ A recipe web app where you search recipes by the ingredients you have, filter by
 ## Screenshots
 
 ![Home page](screenshots/home.png)
-![Recipe page](screenshots/recipe.png,recipe1.png,recipe2.png,recipe3.png,recipe4.png)
+![Recipe page](screenshots/recipe.png)
 ![Favourites](screenshots/favourites.png)
 
 ## My role
